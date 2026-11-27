@@ -1,0 +1,33 @@
+
+[
+  {
+    "name": "Lenovo IdeaPad Slim 3",
+    "brand": "Lenovo",
+    "price": 52000,
+    "processor": "AMD Ryzen 5",
+    "ram": "16GB",
+    "storage": "512GB SSD",
+    "gpu": "Integrated Graphics",
+    "usage": ["Python", "Programming", "Student"]
+  },
+  {
+    "name": "HP 15",
+    "brand": "HP",
+    "price": 55000,
+    "processor": "Intel Core i5",
+    "ram": "16GB",
+    "storage": "512GB SSD",
+    "gpu": "Integrated Graphics",
+    "usage": ["Python", "Programming", "Student"]
+  },
+  {
+    "name": "ASUS Vivobook 15",
+    "brand": "ASUS",
+    "price": 49000,
+    "processor": "AMD Ryzen 5",
+    "ram": "16GB",
+    "storage": "512GB SSD",
+    "gpu": "Integrated Graphics",
+    "usage": ["Python", "Programming", "Student"]
+  }
+]
