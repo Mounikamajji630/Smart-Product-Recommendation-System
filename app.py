@@ -5,12 +5,10 @@ import os
 from dotenv import load_dotenv
 from groq import Groq
 
-# Load environment variables
+# Load environment variables from local .env file
 load_dotenv()
 
-# Initialize Groq
-api_key = os.getenv("GROQ_API_KEY")
-
+# Configure Streamlit page
 st.set_page_config(
     page_title="Smart Product Recommendation System",
     page_icon="💻",
@@ -20,16 +18,32 @@ st.set_page_config(
 st.title("💻 Smart Product Recommendation System")
 st.write("AI-powered laptop recommendations for students")
 
+# Initialize Groq API key
+api_key = os.getenv("GROQ_API_KEY")
+
+# Read API key from Streamlit Cloud Secrets
+if not api_key:
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        api_key = None
+
+
 # Load product database
 def load_products():
-    with open("products.json", "r") as file:
+    with open("products.json", "r", encoding="utf-8") as file:
         return json.load(file)
+
 
 # Generate AI recommendation
 def generate_recommendation(customer_query, products):
 
     if not api_key:
-        return "Groq API key not found. Please check your .env file."
+        return (
+            "Groq API key not found. "
+            "Please check your local .env file "
+            "or Streamlit Cloud Secrets."
+        )
 
     client = Groq(api_key=api_key)
 
@@ -54,6 +68,8 @@ def generate_recommendation(customer_query, products):
     Important:
     - Recommend only products from the provided database.
     - Do not invent product prices or specifications.
+    - Use only the specifications available in the database
+      when comparing products.
     - Explain recommendations in simple language.
     - If no product matches the budget, clearly explain that.
     """
@@ -63,7 +79,9 @@ def generate_recommendation(customer_query, products):
         messages=[
             {
                 "role": "system",
-                "content": "You are a helpful laptop recommendation expert."
+                "content": (
+                    "You are a helpful laptop recommendation expert."
+                )
             },
             {
                 "role": "user",
@@ -83,10 +101,12 @@ products = load_products()
 
 for product in products:
     with st.expander(product["name"]):
+        st.write("Brand:", product["brand"])
         st.write("Price: ₹", product["price"])
         st.write("Processor:", product["processor"])
         st.write("RAM:", product["ram"])
         st.write("Storage:", product["storage"])
+        st.write("GPU:", product["gpu"])
 
 st.divider()
 
@@ -95,7 +115,10 @@ st.subheader("Ask AI for Laptop Recommendations")
 
 customer_query = st.text_area(
     "Enter your requirements",
-    placeholder="I need a laptop for BTech, budget ₹60,000, Python programming and machine learning basics."
+    placeholder=(
+        "I need a laptop for BTech, budget ₹60,000, "
+        "Python programming and machine learning basics."
+    )
 )
 
 if st.button("Generate AI Recommendation"):
